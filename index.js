@@ -46,12 +46,12 @@ function createItem(item) {
 	});
 
 	editButton.addEventListener("click", function () {
-		textElement.setAttribute("contenteditable", "true");
+		textElement.setAttribute("contenteditable", true);
 		textElement.focus();
 	});
 
 	textElement.addEventListener("blur", function () {
-		textElement.setAttribute("contenteditable", "false");
+		textElement.removeAttribute("contenteditable");
 		const tasks = getTasksFromDOM();
 		saveTasks(tasks);
 	});
